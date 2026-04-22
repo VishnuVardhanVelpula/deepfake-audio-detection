@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DeepAudio | Advanced Deepfake Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">DEEP AUDIO</div>
+        <div class="nav-links">
+            <a href="/" class="active">Home</a>
+            <a href="/about">About</a>
+            <a href="/accuracy">Accuracy</a>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <main class="main-wrapper">
+        <div class="glass-card animate-fade-in">
+            <div class="avatar-container">
+                <img src="https://www.softeq.com/hubfs/Blog/deepfake_hero.jpg" alt="Deepfake Logo">
+            </div>
+            <h1>Deepfake Detection</h1>
+            <p class="subtitle">Secure your audio authenticity with AI</p>
+
+            <form action="/predict" method="POST" enctype="multipart/form-data">
+                <div class="upload-zone">
+                    <label for="file-upload" class="custom-file-upload">
+                        <span id="file-name">Click to upload audio file</span>
+                        <br>
+                        <small style="opacity: 0.6;">(MP3, WAV, FLAC, M4A)</small>
+                    </label>
+                    <input id="file-upload" type="file" name="file" required onchange="updateFileName(this)">
+                </div>
+                
+                <button type="submit" class="btn-predict">Analyze Audio</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        function updateFileName(input) {
+            const fileName = input.files[0] ? input.files[0].name : "Click to upload audio file";
+            document.getElementById('file-name').textContent = fileName;
+        }
+    </script>
+
+</body>
+</html>

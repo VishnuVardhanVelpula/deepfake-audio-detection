@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | DeepAudio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DEEP AUDIO</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about" class="active">About</a>
+            <a href="/accuracy">Accuracy</a>
+        </div>
+    </nav>
+
+    <main class="main-wrapper" style="align-items: flex-start; padding-top: 5rem;">
+        <div class="glass-card animate-fade-in" style="max-width: 800px; text-align: left;">
+            <h1>About DeepAudio</h1>
+            <p class="subtitle">Advanced Audio Authenticity Verification System</p>
+            
+            <section style="margin-bottom: 2rem;">
+                <h2 style="color: var(--primary-color);">Project Overview</h2>
+                <p style="line-height: 1.8; opacity: 0.8;">
+                    The DeepAudio Detection System is designed to safeguard digital integrity by identifying synthetic audio clips. 
+                    As AI-driven audio synthesis becomes more sophisticated, the risk of misinformation Increases. 
+                    Our system provides a robust defense mechanism using state-of-the-art deep learning architectures.
+                </p>
+            </section>
+
+            <section style="margin-bottom: 2rem;">
+                <h2 style="color: var(--primary-color);">Core Methodology</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                    <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="margin-top: 0;">Feature Engineering</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">We utilize Mel-frequency cepstral coefficients (MFCC) to extract unique phonetic characteristics from audio signals.</p>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.03); padding: 1.5rem; border-radius: 16px;">
+                        <h3 style="margin-top: 0;">Hybrid Architecture</h3>
+                        <p style="font-size: 0.9rem; opacity: 0.7;">Our model combines CNNs for spatial pattern recognition and RNNs (LSTM/GRU) for temporal sequence analysis.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2 style="color: var(--primary-color);">Technologies</h2>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1rem;">
+                    <span style="background: rgba(0,210,255,0.1); color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">TensorFlow</span>
+                    <span style="background: rgba(0,210,255,0.1); color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">Flask</span>
+                    <span style="background: rgba(0,210,255,0.1); color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">Librosa</span>
+                    <span style="background: rgba(0,210,255,0.1); color: var(--primary-color); padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">Numpy</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+</body>
+</html>

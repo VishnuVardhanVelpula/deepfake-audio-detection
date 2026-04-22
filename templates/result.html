@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result | DeepAudio</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">DEEP AUDIO</div>
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/accuracy">Accuracy</a>
+        </div>
+    </nav>
+
+    <main class="main-wrapper">
+        <div class="glass-card animate-fade-in">
+            <h1>Analysis Result</h1>
+            
+            <div class="result-display">
+                <p class="subtitle">Our AI model has classified this audio as:</p>
+                <div style="background: rgba(0,0,0,0.2); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);">
+                    <span class="result-tag {{ 'danger-text' if is_fake else 'success-text' }}">{{ result }}</span>
+                </div>
+                
+                {% if confidence %}
+                <div class="confidence-container" style="margin-top: 2rem;">
+                    <p class="subtitle" style="margin-bottom: 0.5rem;">Confidence Score: {{ confidence }}</p>
+                    <div class="confidence-bar">
+                        <div class="confidence-fill {{ 'bg-danger' if is_fake else 'bg-success' }}" style="width: {{ confidence }}"></div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+            <a href="/" style="text-decoration: none;">
+                <button class="btn-predict" style="background: rgba(255,255,255,0.1); box-shadow: none; margin-top: 2rem;">Analyze Another File</button>
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

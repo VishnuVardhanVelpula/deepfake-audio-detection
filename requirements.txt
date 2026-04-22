@@ -1,0 +1,6 @@
+flask
+tensorflow
+librosa
+numpy<2.0.0
+scipy
+soundfile
